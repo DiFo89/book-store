@@ -2,6 +2,7 @@ package com.example.bookstore.src.features.book.entity;
 
 import com.example.bookstore.src.features.author.entity.Author;
 import com.example.bookstore.src.features.genre.entity.Genre;
+import com.example.bookstore.src.features.publisher.entity.Publisher;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,4 +36,7 @@ public class Book {
             inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
     List<Genre> genres;
+
+    @ManyToOne
+    Publisher publisher;
 }

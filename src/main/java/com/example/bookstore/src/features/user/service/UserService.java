@@ -1,6 +1,7 @@
 package com.example.bookstore.src.features.user.service;
 
 import com.example.bookstore.src.features.user.dto.CreateUserDto;
+import com.example.bookstore.src.features.user.dto.RootUpdateUserDto;
 import com.example.bookstore.src.features.user.dto.UpdateUserDto;
 import com.example.bookstore.src.features.user.dto.UserResponseDto;
 import com.example.bookstore.src.features.user.entity.User;
@@ -40,9 +41,15 @@ public class UserService {
        User user = userRepository.findById(id).orElseThrow(()->new UserNotFoundException(id));
        userRepository.delete(user);
     }
-    public UserResponseDto updateUser(UpdateUserDto updateUserDto){
-        userRepository.findById(updateUserDto.id()).orElseThrow(()->new UserNotFoundException(updateUserDto.id()));
-        User updatedUser = userMapper.toEntityFromUpdate(updateUserDto);
+    public UserResponseDto updateUser(UpdateUserDto updateUserDto, String login){
+        User user = userRepository.findByLogin(login).orElseThrow(()->new UserWithLoginNotFound(login));
+        User updatedUser = userMapper.toEntityFromUpdate(updateUserDto, user.getRole());
+        final User updateResult = userRepository.save(updatedUser);
+        return userMapper.toResponse(updateResult);
+    }
+    public UserResponseDto rootUpdateUser(RootUpdateUserDto rootUpdateUserDto){
+        userRepository.findById(rootUpdateUserDto.id()).orElseThrow(()->new UserNotFoundException(rootUpdateUserDto.id()));
+        User updatedUser = userMapper.toEntityFromRootUpdate(rootUpdateUserDto);
         final User updateResult = userRepository.save(updatedUser);
         return userMapper.toResponse(updateResult);
     }
@@ -56,5 +63,10 @@ public class UserService {
     }
     public User getByLogin(String login){
         return userRepository.findByLogin(login).orElseThrow(()->new UserWithLoginNotFound(login));
+    }
+
+    public UserResponseDto getUserByLogin(String login){
+        User user = userRepository.findByLogin(login).orElseThrow(()->new UserWithLoginNotFound(login));
+        return userMapper.toResponse(user);
     }
 }

@@ -25,11 +25,13 @@ public class User {
     @Column(length = 100)
     private String email;
 
-    @Column(length = 100, unique = true)
+    @Column(length = 100, unique = true, nullable = false)
     private String login;
 
-    @Column(length = 100)
+    @Column(length = 100, nullable = false)
     private String password;
 
-
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false, columnDefinition = "varchar(255) NOT NULL DEFAULT 'USER'")
+    private Role role = Role.USER;
 }

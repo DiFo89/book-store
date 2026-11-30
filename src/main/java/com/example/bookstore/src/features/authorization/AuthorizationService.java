@@ -6,6 +6,7 @@ import com.example.bookstore.src.features.authorization.dto.LoginDto;
 import com.example.bookstore.src.features.authorization.dto.RegistrationDto;
 import com.example.bookstore.src.features.authorization.entity.UserPrincipal;
 import com.example.bookstore.src.features.authorization.exceptions.IncorrectPassword;
+import com.example.bookstore.src.features.user.entity.Role;
 import com.example.bookstore.src.features.user.entity.User;
 import com.example.bookstore.src.features.user.mapper.UserMapper;
 import com.example.bookstore.src.features.user.service.UserService;
@@ -26,7 +27,7 @@ public class AuthorizationService {
     }
 
     public AuthorizationResponseDto registration(RegistrationDto registrationDto){
-        User user = userService.createUserNative(authorizationMapper.registrationToUser(registrationDto));
+        User user = userService.createUserNative(authorizationMapper.registrationToUser(registrationDto, Role.USER));
         String token = jwtService.generateToken(new UserPrincipal(user));
 
 
@@ -35,7 +36,7 @@ public class AuthorizationService {
 
     public AuthorizationResponseDto login(LoginDto loginDto){
         User user = userService.getByLogin(loginDto.login());
-        if(user.getPassword().equals(loginDto.password())){
+        if(!user.getPassword().equals(loginDto.password())){
             throw new IncorrectPassword(loginDto.password());
         }
         String token = jwtService.generateToken(new UserPrincipal(user));

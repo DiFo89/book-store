@@ -14,5 +14,7 @@ public record UpdateBookDto(
         @NotNull
         List<Long> authorIds,
         @NotNull
-        List<Long> genreIds
+        List<Long> genreIds,
+        @NotNull
+        long publisherId
 ){}

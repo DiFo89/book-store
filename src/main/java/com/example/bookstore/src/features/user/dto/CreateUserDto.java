@@ -1,5 +1,6 @@
 package com.example.bookstore.src.features.user.dto;
 
+import com.example.bookstore.src.features.user.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -26,5 +27,8 @@ public record CreateUserDto (
 
         @NotBlank(message = "Password is require")
         @Size(min = 5, max = 100)
-        String password
+        String password,
+
+        @NotBlank(message = "Role is required")
+        Role role
 ){}

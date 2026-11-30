@@ -3,6 +3,7 @@ package com.example.bookstore.src.core.config;
 import com.example.bookstore.src.core.security.jwt.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -12,6 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter){
@@ -19,13 +21,6 @@ public class SecurityConfig {
     }
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http){
-        /*http
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/error").permitAll() // Важно! Разрешаем эндпоинт ошибок
-                        .requestMatchers("/api/**").permitAll() // Разрешаем ваше API
-                        .anyRequest().authenticated()
-                );*/
         http
                 .csrf(AbstractHttpConfigurer::disable) // Отключаем CSRF для stateless API
                 .authorizeHttpRequests(auth -> auth

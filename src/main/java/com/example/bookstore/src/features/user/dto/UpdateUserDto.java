@@ -5,9 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record UpdateUserDto (
-    long id,
-
-    @NotBlank(message = "First name is require")
+        @NotBlank(message = "First name is require")
     @Size(max = 100)
     String firstName,
 
@@ -20,13 +18,5 @@ public record UpdateUserDto (
     String secondName,
 
     @Email(message = "Incorrect email")
-    String email,
-
-    @NotBlank(message = "Login is require")
-    @Size(min = 5, max = 100)
-    String login,
-
-    @NotBlank(message = "Password is require")
-    @Size(min = 5, max = 100)
-    String password
+    String email
 ){}

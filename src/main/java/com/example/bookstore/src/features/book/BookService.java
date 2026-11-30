@@ -7,6 +7,7 @@ import com.example.bookstore.src.features.book.dto.UpdateBookDto;
 import com.example.bookstore.src.features.book.entity.Book;
 import com.example.bookstore.src.features.book.exceptions.BookNotFoundException;
 import com.example.bookstore.src.features.genre.GenreRepository;
+import com.example.bookstore.src.features.publisher.PublisherService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -18,17 +19,19 @@ public class BookService {
     final BookMapper authorMapper;
     final AuthorRepository authorRepository;
     final GenreRepository genreRepository;
+    final PublisherService publisherService;
 
-    BookService(BookRepository bookRepository, BookMapper authorMapper,AuthorRepository authorRepository, GenreRepository genreRepository){
+    BookService(BookRepository bookRepository, BookMapper authorMapper,AuthorRepository authorRepository, GenreRepository genreRepository, PublisherService publisherService){
         this.bookRepository = bookRepository;
         this.authorMapper = authorMapper;
         this.genreRepository = genreRepository;
         this.authorRepository = authorRepository;
+        this.publisherService = publisherService;
     }
 
     @Transactional
     public BookResponseDto createBook(CreateBookDto createBookDto){
-        Book author = bookRepository.save(authorMapper.fromCreateDto(createBookDto, authorRepository.findAllById(createBookDto.authorIds()), genreRepository.findAllById(createBookDto.genreIds())));
+        Book author = bookRepository.save(authorMapper.fromCreateDto(createBookDto, authorRepository.findAllById(createBookDto.authorIds()), genreRepository.findAllById(createBookDto.genreIds()), publisherService.getPublisherEntityById(createBookDto.publisherId())));
         return authorMapper.toResponseEntity(author);
     }
 
@@ -38,7 +41,7 @@ public class BookService {
     }
     public BookResponseDto updateBook(UpdateBookDto updateBookDto){
         bookRepository.findById(updateBookDto.id()).orElseThrow(()->new BookNotFoundException(updateBookDto.id()));
-        Book updatedBook = authorMapper.fromUpdateDto(updateBookDto,  authorRepository.findAllById(updateBookDto.authorIds()), genreRepository.findAllById(updateBookDto.genreIds()));
+        Book updatedBook = authorMapper.fromUpdateDto(updateBookDto,  authorRepository.findAllById(updateBookDto.authorIds()), genreRepository.findAllById(updateBookDto.genreIds()), publisherService.getPublisherEntityById(updateBookDto.publisherId()));
         final Book updateResult = bookRepository.save(updatedBook);
         return authorMapper.toResponseEntity(updateResult);
     }
