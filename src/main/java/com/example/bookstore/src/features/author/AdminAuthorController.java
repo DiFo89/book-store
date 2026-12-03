@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/authors")
-public class AuthorController {
+public class AdminAuthorController {
     private final AuthorService authorService;
 
-    public AuthorController(AuthorService authorService) {
+    public AdminAuthorController(AuthorService authorService) {
         this.authorService = authorService;
     }
 

@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/publishers")
-public class PublisherController {
+@RequestMapping("/api/publishers")
+public class AdminPublisherController {
     private final PublisherService publisherService;
 
-    public PublisherController(PublisherService publisherService) {
+    public AdminPublisherController(PublisherService publisherService) {
         this.publisherService = publisherService;
     }
 

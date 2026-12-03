@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/genres")
-public class GenreController {
+public class AdminGenreController {
     private final GenreService genreService;
 
-    public GenreController(GenreService genreService) {
+    public AdminGenreController(GenreService genreService) {
         this.genreService = genreService;
     }
 

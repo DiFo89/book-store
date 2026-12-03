@@ -1,5 +1,6 @@
-package com.example.bookstore.src.features.book;
+package com.example.bookstore.src.features.book.controller;
 
+import com.example.bookstore.src.features.book.BookService;
 import com.example.bookstore.src.features.book.dto.BookResponseDto;
 import com.example.bookstore.src.features.book.dto.CreateBookDto;
 import com.example.bookstore.src.features.book.dto.UpdateBookDto;
@@ -12,10 +13,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/books")
-public class BookController {
+public class AdminBookController {
     private final BookService bookService;
 
-    public BookController(BookService bookService) {
+    public AdminBookController(BookService bookService) {
         this.bookService = bookService;
     }
 
@@ -41,7 +42,7 @@ public class BookController {
         return bookService.getBookById(id);
     }
     @GetMapping(value = "", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public List<BookResponseDto> getBookById(){
+    public List<BookResponseDto> getBooks(){
         return bookService.getBooks();
     }
 }

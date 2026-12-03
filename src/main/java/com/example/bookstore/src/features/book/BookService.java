@@ -53,5 +53,8 @@ public class BookService {
         List<Book> authors = bookRepository.findAll();
         return authors.stream().map(authorMapper::toResponseEntity).toList();
     }
+    public boolean notExistsById(long id){
+        return !bookRepository.existsById(id);
+    }
 
 }
