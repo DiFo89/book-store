@@ -36,17 +36,17 @@ public class BookService {
     }
 
     public void deleteBookById(long id){
-        Book book = bookRepository.findById(id).orElseThrow(()->new BookNotFoundException(id));
+        Book book = getBookEntityById(id);
         bookRepository.delete(book);
     }
     public BookResponseDto updateBook(UpdateBookDto updateBookDto){
-        bookRepository.findById(updateBookDto.id()).orElseThrow(()->new BookNotFoundException(updateBookDto.id()));
+        getBookEntityById(updateBookDto.id());
         Book updatedBook = authorMapper.fromUpdateDto(updateBookDto,  authorRepository.findAllById(updateBookDto.authorIds()), genreRepository.findAllById(updateBookDto.genreIds()), publisherService.getPublisherEntityById(updateBookDto.publisherId()));
         final Book updateResult = bookRepository.save(updatedBook);
         return authorMapper.toResponseEntity(updateResult);
     }
     public BookResponseDto getBookById(long id){
-        Book book = bookRepository.findById(id).orElseThrow(()->new BookNotFoundException(id));
+        Book book = getBookEntityById(id);
         return authorMapper.toResponseEntity(book);
     }
     public List<BookResponseDto> getBooks(){
@@ -55,6 +55,10 @@ public class BookService {
     }
     public boolean notExistsById(long id){
         return !bookRepository.existsById(id);
+    }
+
+    public Book getBookEntityById(long id){
+        return bookRepository.findById(id).orElseThrow(()->new BookNotFoundException(id));
     }
 
 }
